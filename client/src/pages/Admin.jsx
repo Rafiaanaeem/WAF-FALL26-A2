@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { money, Notice } from "../components/UI";
 import { api, message } from "../services/api";
 
@@ -25,13 +25,17 @@ export function Admin() {
 		[form, F] = useState({}),
 		[id, I] = useState(""),
 		[err, E] = useState(""),
-		[busy, B] = useState(false);
+		[busy, B] = useState(false),
+		current = useRef(tab);
 	async function load() {
+		const t = tab;
 		try {
 			const [r, c] = await Promise.all([
-				api.get(`/${tab}`, { params: { all: true } }),
+				api.get(`/${t}`, { params: { all: true } }),
 				api.get("/categories"),
 			]);
+			// Ignore a response for a tab the user has already left.
+			if (current.current !== t) return;
 			R(r.data);
 			C(c.data);
 			E("");
@@ -39,12 +43,21 @@ export function Admin() {
 			E(message(e));
 		}
 	}
+	// biome-ignore lint/correctness/useExhaustiveDependencies: reload when tab changes; load is recreated every render
 	useEffect(() => {
+		current.current = tab;
+		load();
+	}, [tab]);
+	// Reset tab-specific state in the same update as the tab change, so the
+	// new tab never renders with the previous tab's rows.
+	function selectTab(t) {
+		if (t === tab) return;
+		R([]);
 		F({});
 		I("");
-		R([]);
-		load();
-	}, [load]);
+		E("");
+		T(t);
+	}
 	async function save(e) {
 		e.preventDefault();
 		B(true);
@@ -97,7 +110,7 @@ export function Admin() {
 					<button
 						key={t}
 						className={t === tab ? "btn" : "panel capitalize"}
-						onClick={() => T(t)}
+						onClick={() => selectTab(t)}
 					>
 						{t}
 					</button>
@@ -176,7 +189,7 @@ export function Admin() {
 								<>
 									<b>{row.user?.name}</b> · {money(row.total)}
 									<p>
-										{row.items
+										{(row.items || [])
 											.map((i) => `${i.title} × ${i.quantity}`)
 											.join(", ")}
 									</p>

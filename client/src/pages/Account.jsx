@@ -79,6 +79,7 @@ export function OAuth() {
 	const { login } = useStore(),
 		nav = useNavigate(),
 		[err, E] = useState("");
+	// biome-ignore lint/correctness/useExhaustiveDependencies: run once on mount; login is recreated every render
 	useEffect(() => {
 		const token = new URLSearchParams(location.hash.slice(1)).get("token");
 		history.replaceState(null, "", "/oauth");
@@ -97,7 +98,7 @@ export function OAuth() {
 				E(message(e));
 			}
 		})();
-	}, [nav, login]);
+	}, []);
 	return <Notice error={!!err}>{err || "Signing in..."}</Notice>;
 }
 export function Profile() {

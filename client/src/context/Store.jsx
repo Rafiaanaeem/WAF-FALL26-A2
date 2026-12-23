@@ -21,6 +21,7 @@ export function Store({ children }) {
 		setUser(data.user);
 		await refreshCart();
 	}
+	// biome-ignore lint/correctness/useExhaustiveDependencies: run once on mount; refreshCart/logout are recreated every render
 	useEffect(() => {
 		let live = true;
 		(async () => {
@@ -39,7 +40,7 @@ export function Store({ children }) {
 		return () => {
 			live = false;
 		};
-	}, [refreshCart, logout]);
+	}, []);
 	return (
 		<Context.Provider
 			value={{
