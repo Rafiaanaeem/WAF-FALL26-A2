@@ -1,3 +1,30 @@
-@tailwind base;@tailwind components;@tailwind utilities;
-@layer base {body{@apply bg-gray-100 text-slate-800 antialiased;} input,select,textarea{@apply border border-gray-300 rounded-lg px-3 py-2 bg-white text-slate-900 focus:outline-brand;} button{@apply disabled:opacity-50 disabled:cursor-not-allowed;} }
-@layer components {.btn{@apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:bg-orange-600;} .panel{@apply bg-white rounded-xl shadow-sm p-5;} .field{@apply flex flex-col gap-1 text-sm font-medium;} .link{@apply text-orange-600 hover:underline;} }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+	body {
+		@apply bg-gray-100 text-slate-800 antialiased;
+	}
+	input,
+	select,
+	textarea {
+		@apply border border-gray-300 rounded-lg px-3 py-2 bg-white text-slate-900 focus:outline-brand;
+	}
+	button {
+		@apply disabled:opacity-50 disabled:cursor-not-allowed;
+	}
+}
+@layer components {
+	.btn {
+		@apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:bg-orange-600;
+	}
+	.panel {
+		@apply bg-white rounded-xl shadow-sm p-5;
+	}
+	.field {
+		@apply flex flex-col gap-1 text-sm font-medium;
+	}
+	.link {
+		@apply text-orange-600 hover:underline;
+	}
+}
